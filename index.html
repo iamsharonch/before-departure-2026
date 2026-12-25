@@ -160,13 +160,13 @@ return '<h2>通關成功！收下你的年末卡片</h2><div style="position:rel
 function rename(){register();m.querySelector('form button').textContent='更新卡片';m.querySelector('.back').onclick=show}
 
 function home(){ans=[];document.body.className='';draw();m.innerHTML='<div class="brand">✦ 微光前行 ✦</div><h1>啟程之前</h1><small>2026 YEAR IN REVIEW</small><p>回望這一年的足跡，<wbr>遇見一本陪你走向 2027 的書</p><button class="start" onclick="register()">▶ 翻開 2026</button>'}
-function choose(v){ans.push(v);show()}
+function choose(v){(globalThis.__answers=globalThis.__answers||[])[ans.length]=qs[ans.length][v+2].split('|')[0];ans.push(v);show()}
 function back(){ans.length?(ans.pop(),show()):register()}
 function show(){
 document.body.className='play'
 let n=ans.length,q=qs[n],s='<small>'+('✦ '.repeat(n)+'◇ '.repeat(5-n))+'</small>'
 if(q)s+='<div><small>LEVEL 0'+(n+1)+'　／　'+q[0]+'</small></div><h2>'+q[1]+'</h2>'+q.slice(2).map((o,j)=>'<button class="opt" onclick="choose('+j+')"><i>'+ 'ABCD'[j]+'</i>'+o.split('|')[0]+'</button>').join('')
-else s+=result(pick(ans))
+else{let _k=pick(ans);s+=result(_k);let _a=globalThis.__answers||[],_e=globalThis.__email||'',_b=books[_k][0],_key=[nick,_e,..._a,_b].join('|');if(globalThis.__resultKey!==_key){globalThis.__resultKey=_key;try{fetch('https://script.google.com/macros/s/AKfycbz1lvLZcTgSS2xdniCh7rkfBWk3n65pYoXgsLQwZzYvb5C0ta1EsldHY-nAIxkcNDs11Q/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'result',nickname:nick,email:_e,q1:_a[0]||'',q2:_a[1]||'',q3:_a[2]||'',q4:_a[3]||'',q5:_a[4]||'',book:_b})}).catch(()=>{})}catch(_){}}}
 m.innerHTML='<article>'+s+'<button class="back" onclick="back()">← '+(n?'上一關':'修改暱稱')+'</button>'+(n===5?'<hr><a href="https://www.instagram.com/sharon.coaching_/" target="_blank" rel="noopener">Instagram · @sharon.coaching_ ↗</a><div style="margin-top:12px;font-size:13px;line-height:1.65;color:#c6d1eb">Made with love by Sharon<br>© 2026 微光前行. All Rights Reserved.</div>':'')+'</article>';if(!q)refresh();window.scrollTo(0,0)}
 home()
 </script></html>
