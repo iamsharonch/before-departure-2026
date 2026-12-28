@@ -6,6 +6,16 @@ img{display:block;width:min(100%,32vh,310px);margin:0 auto 22px;border-radius:12
 .gather h2{font-size:clamp(18px,4.5vw,22px);letter-spacing:.04em;margin:0 0 14px;text-wrap:balance}
 .gather p{text-align:left;font-size:16px;line-height:1.8;letter-spacing:.025em;margin:0 0 12px;color:#f6f1e5}
 .gather a{margin-top:7px;display:inline-block;border-radius:7px;padding:11px 16px;background:#ffda8e;color:#302939;font-weight:700;text-decoration:none;box-shadow:0 4px #b47b53;letter-spacing:.04em}
+@keyframes gatheringBounce{
+0%,28%,100%{translate:0 0}
+7%{translate:0 -8px}
+14%{translate:0 0}
+20%{translate:0 -3px}
+}
+@media(prefers-reduced-motion:no-preference){
+.gather a{animation:gatheringBounce 3s ease-in-out infinite}
+.gather a:hover,.gather a:focus,.gather a:active{animation-play-state:paused}
+}
 .gather a:focus-visible{outline:3px solid white;outline-offset:4px}
 </style>
 <canvas></canvas><header><span><b>✦</b> 微光前行</span></header><main></main><footer><span>✧　YEAR END QUEST</span><span>2026 → 2027</span></footer>
